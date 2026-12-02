@@ -370,7 +370,14 @@ if (args[0] === "app-server") {
       // 6. add acc4 creates config.toml + runs login (--device-auth passthrough); invalid name fails
       const addOk = runCli(["add", "acc4", "--device-auth"]);
       assert.equal(addOk.status, 0, addOk.stderr);
-      assert.equal(fs.existsSync(path.join(poolDir, "acc4", "config.toml")), true);
+      const addedCfgPath = path.join(poolDir, "acc4", "config.toml");
+      assert.equal(fs.existsSync(addedCfgPath), true);
+      const addedCfg = fs.readFileSync(addedCfgPath, "utf8");
+      assert.match(addedCfg, /cli_auth_credentials_store = "file"/);
+      assert.equal(addedCfg.includes("disable_response_storage"), false);
+      if (process.platform === "win32") {
+        assert.match(addedCfg, /\[windows\]\r?\nsandbox = "unelevated"/);
+      }
       const addedAuth = JSON.parse(fs.readFileSync(path.join(poolDir, "acc4", "auth.json"), "utf8"));
       assert.equal(addedAuth.deviceAuth, true);
       const addBad = runCli(["add", "../evil"]);

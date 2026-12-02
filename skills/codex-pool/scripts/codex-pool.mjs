@@ -39,12 +39,16 @@ import {
 const DEFAULT_POOL_DIR = process.env.CODEX_POOL_DIR || path.join(os.homedir(), ".codex-accounts");
 const DEFAULT_CACHE_TTL_SEC = Number(process.env.CODEX_POOL_TTL ?? 60) || 60;
 
-const MINIMAL_ACCOUNT_CONFIG = [
-  'cli_auth_credentials_store = "file"',
-  "disable_response_storage = true",
-  'service_tier = "default"',
-  ""
-].join("\n");
+function buildMinimalAccountConfig(platform = process.platform) {
+  const lines = [
+    'cli_auth_credentials_store = "file"',
+    'service_tier = "default"'
+  ];
+  if (platform === "win32") {
+    lines.push("", "[windows]", 'sandbox = "unelevated"');
+  }
+  return lines.join("\n") + "\n";
+}
 
 // ---------------------------------------------------------------------------
 // CLI arg parsing (supports `--` passthrough for `exec`)
@@ -350,7 +354,7 @@ function cmdAdd(poolDir, flags, rest) {
 
   const configPath = path.join(acctDir, "config.toml");
   if (!fs.existsSync(configPath)) {
-    fs.writeFileSync(configPath, MINIMAL_ACCOUNT_CONFIG, { encoding: "utf8", mode: 0o600 });
+    fs.writeFileSync(configPath, buildMinimalAccountConfig(), { encoding: "utf8", mode: 0o600 });
     process.stderr.write(`Created isolated config: ${configPath}\n`);
   } else {
     process.stderr.write(`Keeping existing config: ${configPath}\n`);

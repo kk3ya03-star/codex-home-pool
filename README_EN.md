@@ -65,14 +65,16 @@ codex-home-pool add acc1 --device-auth
 
 ### Create the directory manually
 
-Windows PowerShell:
+On Windows, include the `[windows]` section to enable the non-admin sandbox backend so `codex exec` does not fail with `blocked by policy`. Windows PowerShell:
 
 ```powershell
 mkdir "$env:USERPROFILE\.codex-accounts\acc1" -Force | Out-Null
 @'
 cli_auth_credentials_store = "file"
-disable_response_storage = true
 service_tier = "default"
+
+[windows]
+sandbox = "unelevated"
 '@ | Set-Content "$env:USERPROFILE\.codex-accounts\acc1\config.toml" -Encoding UTF8
 try { $env:CODEX_HOME = "$env:USERPROFILE\.codex-accounts\acc1"; codex login } finally { Remove-Item Env:\CODEX_HOME -ErrorAction SilentlyContinue }
 ```
@@ -84,7 +86,6 @@ mkdir -p "$HOME/.codex-accounts/acc1"
 chmod 700 "$HOME/.codex-accounts/acc1"
 cat <<'EOF' > "$HOME/.codex-accounts/acc1/config.toml"
 cli_auth_credentials_store = "file"
-disable_response_storage = true
 service_tier = "default"
 EOF
 CODEX_HOME="$HOME/.codex-accounts/acc1" codex login

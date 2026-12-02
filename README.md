@@ -67,14 +67,16 @@ codex-home-pool add acc1 --device-auth
 
 如果不想通过 `add` 命令，也可以手动创建目录、写入最小配置，再用临时 `CODEX_HOME` 调用官方 `codex login`。
 
-Windows PowerShell 示例：
+在 Windows 上需要额外添加 `[windows]` 段启用免管理员权限的沙箱后端，避免 `codex exec` 报 `blocked by policy`。Windows PowerShell 示例：
 
 ```powershell
 mkdir "$env:USERPROFILE\.codex-accounts\acc1" -Force | Out-Null
 @'
 cli_auth_credentials_store = "file"
-disable_response_storage = true
 service_tier = "default"
+
+[windows]
+sandbox = "unelevated"
 '@ | Set-Content "$env:USERPROFILE\.codex-accounts\acc1\config.toml" -Encoding UTF8
 try { $env:CODEX_HOME = "$env:USERPROFILE\.codex-accounts\acc1"; codex login } finally { Remove-Item Env:\CODEX_HOME -ErrorAction SilentlyContinue }
 ```
@@ -86,7 +88,6 @@ mkdir -p "$HOME/.codex-accounts/acc1"
 chmod 700 "$HOME/.codex-accounts/acc1"
 cat <<'EOF' > "$HOME/.codex-accounts/acc1/config.toml"
 cli_auth_credentials_store = "file"
-disable_response_storage = true
 service_tier = "default"
 EOF
 CODEX_HOME="$HOME/.codex-accounts/acc1" codex login
