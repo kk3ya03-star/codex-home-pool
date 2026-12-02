@@ -1,0 +1,14 @@
+{
+  "name": "codex-pool",
+  "displayName": "Codex Home Pool",
+  "version": "0.1.0",
+  "description": "Pure Skill (zero 4x agent overhead, zero proxy) to manage isolated CODEX_HOME accounts, report live 5h/weekly quotas and reset-credit expiries via official `codex app-server`, auto-select/failover accounts, and enforce 24h/3h ask + <1h idempotent auto-reset policies.",
+  "author": "kk3ya03-star",
+  "homepage": "https://github.com/kk3ya03-star/codex-home-pool",
+  "repository": "https://github.com/kk3ya03-star/codex-home-pool",
+  "suggestedPrompts": [
+    "Check live 5h/weekly quotas and reset credits across my Codex accounts",
+    "Pick the best Codex account and run a code review with automatic failover",
+    "Add a new isolated Codex account to my pool"
+  ]
+}

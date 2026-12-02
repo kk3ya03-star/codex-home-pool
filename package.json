@@ -1,0 +1,39 @@
+{
+  "name": "codex-home-pool",
+  "version": "0.1.0",
+  "description": "Zero-dependency multi-account CODEX_HOME pool manager & Agent Skill powered by official `codex app-server` JSON-RPC (no proxy, no token copying).",
+  "type": "module",
+  "license": "MIT",
+  "author": "kk3ya03-star",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "bin": {
+    "codex-home-pool": "./skills/codex-pool/scripts/codex-pool.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "files": [
+    "skills/",
+    "plugin.json",
+    "README.md",
+    "README_EN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "codex",
+    "openai",
+    "codex-cli",
+    "codex-home",
+    "antigravity",
+    "agent-skill",
+    "rate-limits",
+    "multi-account"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kk3ya03-star/codex-home-pool.git"
+  },
+  "homepage": "https://github.com/kk3ya03-star/codex-home-pool#readme"
+}
